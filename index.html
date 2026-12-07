@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>TaskFlow</h1>
+        <p>Organise your day, one task at a time.</p>
+    </header>
+
+    <main class="todo-container">
+
+        <h2>My Tasks</h2>
+
+        <form id="task-form">
+            <input
+                type="text"
+                id="task-input"
+                placeholder="Enter a new task..."
+                aria-label="New task"
+                autocomplete="off"
+            >
+            <button type="submit" id="add-task-btn">Add Task</button>
+        </form>
+
+        <!-- Tasks will be added here by JavaScript (keep this list empty in HTML) -->
+        <ul id="task-list"></ul>
+
+    </main>
+
+    <footer class="footer">
+        <p>TaskFlow &copy; 2026</p>
+    </footer>
+
+</body>
+</html>

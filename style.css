@@ -1,0 +1,188 @@
+/* ---------- Tokens ---------- */
+:root {
+    --purple-900: #3b1d8f;
+    --purple-700: #5b2fd1;
+    --purple-600: #6d3df0;
+    --purple-100: #ede7ff;
+    --purple-50:  #f7f4ff;
+    --ink:        #231a3d;
+    --muted:      #7a7094;
+    --white:      #ffffff;
+    --danger:     #d6336c;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--purple-50);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+.header {
+    background: linear-gradient(135deg, var(--purple-700), var(--purple-600));
+    color: var(--white);
+    text-align: center;
+    padding: 56px 20px 80px;
+}
+
+.header h1 {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    letter-spacing: -0.02em;
+}
+
+.header p {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    opacity: 0.85;
+}
+
+/* ---------- Main card ---------- */
+.todo-container {
+    width: min(620px, calc(100% - 32px));
+    margin: -48px auto 40px;
+    padding: 28px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(91, 47, 209, 0.15);
+}
+
+.todo-container h2 {
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+}
+
+/* ---------- Form ---------- */
+#task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+#task-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--white);
+    border: 2px solid var(--purple-100);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: var(--purple-600);
+    box-shadow: 0 0 0 4px rgba(109, 61, 240, 0.15);
+}
+
+#add-task-btn {
+    padding: 13px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--purple-600);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#add-task-btn:hover { background: var(--purple-900); }
+#add-task-btn:active { transform: scale(0.97); }
+#add-task-btn:focus-visible { outline: 3px solid var(--purple-100); outline-offset: 2px; }
+
+/* ---------- Task list ---------- */
+#task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Shown only while the list has no tasks */
+#task-list:empty::before {
+    content: "No tasks yet. Type one above and press Add Task.";
+    display: block;
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--muted);
+    border: 2px dashed var(--purple-100);
+    border-radius: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--purple-100);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(91, 47, 209, 0.06);
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--purple-600);
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-task-btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--danger);
+    background: transparent;
+    border: 1.5px solid var(--danger);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.delete-task-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+/* Completed state: JS adds the "completed" class to the task-item */
+.task-item.completed {
+    background: var(--purple-50);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+    .todo-container { padding: 20px; }
+    #task-form { flex-direction: column; }
+}
