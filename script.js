@@ -20,7 +20,7 @@ function addTask() {
   taskInput.focus();
 }
 
-Build one task
+//Build one task
 function createTaskItem(text) {
   const li = document.createElement("li");
   li.className = "task-item";
