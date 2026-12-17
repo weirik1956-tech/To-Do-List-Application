@@ -31,11 +31,10 @@ function createTaskItem(text) {
 
   li.append(span);
   return li;
- 
-// Clicking the Add button adds a task
-addTaskBtn.addEventListener("click", function (event) {
+
+
+// Submitting the form (Add Task button or Enter key) adds a task
+taskForm.addEventListener("submit", function (event) {
   event.preventDefault();
   addTask();
 });
-
-}
