@@ -24,6 +24,13 @@ function addTask() {
 function createTaskItem(text) {
   const li = document.createElement("li");
   li.className = "task-item";
+
+   const span = document.createElement("span");
+  span.className = "task-text";
+  span.textContent = text;
+
+  li.append(span);
+  return li;
  
 // Clicking the Add button adds a task
 addTaskBtn.addEventListener("click", function (event) {
